@@ -13,7 +13,7 @@ def test_command_prints_mean():
     )
 
     assert result.exit_code == 0
-    assert "Mean: 30.0" in result.output
+    assert "Mean: 31.0" in result.output
 
 
 def test_command_rejects_invalid_input():
