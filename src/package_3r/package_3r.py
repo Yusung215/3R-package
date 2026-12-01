@@ -14,6 +14,8 @@ def hello_world(message):
 
 def calculate_mean(values):
     """Calculate the arithmetic mean of numerical values."""
+    values = list(values)
+
     if not values:
         raise ValueError("The input must not be empty.")
 
