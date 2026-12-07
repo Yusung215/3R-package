@@ -40,7 +40,7 @@ workflow rather than a predictive model.
 | Name | GitHub Username |
 | --- | --- |
 | 陳右崧 | [Yusung215](https://github.com/Yusung215) |
-| 張劭謙 | [s1234560108-netizen](https://github.com/s1234560108-netizen?utm_source=chatgpt.com) |
+| 張劭謙 | [s1234560108-netizen](https://github.com/s1234560108-netizen) |
 
 ## 3. Repositories and Versions
 
@@ -67,6 +67,12 @@ repository's main branch after the backend release.
 - Source: https://www.kaggle.com/datasets/justinas/nba-players-data
 - File: `all_seasons.csv`
 - License: Other (specified in description).
+- The original dataset is not redistributed in this repository.
+- Users should obtain the dataset directly from Kaggle and comply
+  with the original dataset's licence and terms.
+- The committed sample CSV is synthetic and is used only for
+  automated testing and demonstration.
+
 
 The dataset used in this project contains:
 
@@ -423,7 +429,7 @@ Results recorded during Docker Compose integration:
 | Test or Quality Metric | Result |
 | --- | --- |
 | Unit tests | 68 passed |
-| Total tests | 94 passed |
+| Total tests | 99 passed |
 | Unit test coverage | 81% |
 | NBA analysis module coverage | 100% |
 | Pylint | 10.00/10 |
@@ -433,6 +439,24 @@ API integration tests are included in the full test suite.
 
 These results describe the tested project version and may change
 as new tests are added.
+
+### Configuration Hygiene
+
+The backend and frontend repositories provide configuration
+files to support safe and reproducible development.
+
+- `.gitignore` excludes virtual environments, local environment
+  files, generated files, and the original NBA dataset.
+- `.dockerignore` excludes unnecessary local files from the
+  Docker build context.
+- `.env.example` documents public configuration without secrets.
+- The synthetic CSV remains committed for automated testing.
+- The frontend reads its backend address from `BACKEND_URL`.
+
+No API keys or credentials are required to run the application.
+
+The configuration changes do not alter the backend processing
+logic or the frontend application.
 
 ## 13. Continuous Integration and Deployment
 
@@ -457,6 +481,30 @@ through GitHub Actions.
   https://github.com/Yusung215/3R-package/pull/5
 - Docker Compose PR:
   https://github.com/Yusung215/3R-package/pull/6
+
+
+### Latest Verification Evidence
+
+After merging PR #9 and completing the configuration hygiene
+updates in PR #10, the project passed all 99 automated tests.
+
+| Verification item | Result |
+| --- | --- |
+| Python version | 3.12.3 |
+| Unit tests | 68 passed |
+| Total tests | 99 passed |
+| Unit test coverage | 81% |
+| NBA analysis module coverage | 100% |
+| Pylint | 10.00/10 |
+| Backend release | v0.2.0 |
+| Frontend release | v1.0.0 |
+
+The backend processing logic and runtime dependencies remain
+unchanged from release v0.2.0.
+
+- [Passing CI workflow](https://github.com/Yusung215/3R-package/actions/runs/47865083975)
+- [Configuration hygiene PR #10](https://github.com/Yusung215/3R-package/pull/10)
+
 
 ## 14. The Three Rs
 
@@ -536,6 +584,20 @@ Verification reports:
 - [All-mode verification](evidence/all_modes_verification.txt)
 - [Verification metadata](evidence/verification_metadata.json)
 - [Dataset checksum](evidence/dataset_checksum.txt)
+
+### Numerical Agreement Rules
+
+Automated unit and integration tests use `pytest.approx`
+for floating-point comparisons.
+
+Counts, labels, and other discrete values are checked
+using exact equality where appropriate.
+
+For the repeatability and replicability experiments,
+complete JSON outputs are compared using exact value equality.
+
+All five analysis modes passed these comparisons without
+rounding or numerical tolerance.
 
 ### Reproducing the CLI Verification
 
@@ -627,6 +689,12 @@ This verification was conducted on the same physical computer
 using a separate source directory and containerized environment.
 Independent verification on another computer is not yet documented.
 
+The clean-clone experiment demonstrates that the application
+can be rebuilt and executed from version-controlled sources.
+
+It supports reproducible software deployment but does not
+constitute an independent scientific reproducibility experiment.
+
 ## 15. Project Structure
 
 ```text
@@ -644,6 +712,9 @@ Independent verification on another computer is not yet documented.
 │   ├── unit/
 │   └── integration/
 ├── evidence/
+├── .gitignore
+├── .dockerignore
+├── .env.example
 ├── compose.yaml
 ├── Dockerfile
 ├── Makefile
@@ -667,16 +738,46 @@ Independent verification on another computer is not yet documented.
 - The verified release uses Linux/AMD64 Docker images.
 - Docker tags and base image tags are not fully immutable.
 
+
 ## 17. Team Collaboration
 
 The project uses feature branches, descriptive commits,
 pull requests, code reviews, and automated CI checks.
 
-Major implementation pull requests:
+### Major Pull Requests
 
 - [PR #4: NBA analytics backend](https://github.com/Yusung215/3R-package/pull/4)
 - [PR #5: Automated Docker release](https://github.com/Yusung215/3R-package/pull/5)
 - [PR #6: Docker Compose integration](https://github.com/Yusung215/3R-package/pull/6)
+- [PR #7: Project documentation](https://github.com/Yusung215/3R-package/pull/7)
+- [PR #8: Verification evidence](https://github.com/Yusung215/3R-package/pull/8)
+- [PR #9: API input validation tests](https://github.com/Yusung215/3R-package/pull/9)
+- [PR #10: Configuration hygiene](https://github.com/Yusung215/3R-package/pull/10)
 
-Final individual contribution and code review records
-will be added after all required team contributions are completed.
+### Individual Contributions
+
+#### 陳右崧 (Yusung215)
+
+- Designed and implemented the NBA analytics backend.
+- Developed the command-line interface and FastAPI endpoints.
+- Implemented the Streamlit frontend.
+- Configured automated testing and CI/CD.
+- Built the Docker images and Docker Compose configuration.
+- Conducted repeatability, replicability, and clean-clone verification.
+- Prepared the project documentation and verification evidence.
+
+#### 張劭謙 (s1234560108-netizen)
+
+- Strengthened the backend API input validation tests.
+- Added five API integration tests.
+- Contributed to backend quality assurance through code review.
+
+### Individual Pull Requests and Code Reviews
+
+| Member | Authored Backend PR | Reviewed Teammate's PR |
+| --- | --- | --- |
+| 陳右崧 | [PR #4](https://github.com/Yusung215/3R-package/pull/4) | [Review of PR #9](https://github.com/Yusung215/3R-package/pull/9) |
+| 張劭謙 | [PR #9](https://github.com/Yusung215/3R-package/pull/9) | [Review of PR #4](https://github.com/Yusung215/3R-package/pull/4) |
+
+The backend test suite increased from 94 to 99 tests after
+the API input validation tests were merged.
