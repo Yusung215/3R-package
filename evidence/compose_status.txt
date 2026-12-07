@@ -1,0 +1,3 @@
+NAME                        IMAGE                        COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+nba-clean-test-backend-1    yusung215/package_3r:0.2.0   "uvicorn package_3r.…"   backend    4 minutes ago   Up 3 minutes (healthy)   127.0.0.1:8000->8000/tcp
+nba-clean-test-frontend-1   nba-clean-test-frontend      "streamlit run app.p…"   frontend   3 minutes ago   Up 3 minutes             127.0.0.1:8501->8501/tcp

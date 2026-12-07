@@ -1,0 +1,11 @@
+Repeatability: PASS
+Replicability: PASS
+
+Field-by-field comparison:
+average_age: Local=26.150278293135436, Docker=26.150278293135436, Match=True
+average_ast: Local=2.0688311688311685, Docker=2.0688311688311685, Match=True
+average_pts: Local=9.121335807050093, Docker=9.121335807050093, Match=True
+average_reb: Local=3.543228200371058, Docker=3.543228200371058, Match=True
+player_records: Local=539, Docker=539, Match=True
+season: Local=2022-23, Docker=2022-23, Match=True
+team_count: Local=30, Docker=30, Match=True

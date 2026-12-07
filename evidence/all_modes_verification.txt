@@ -1,0 +1,9 @@
+Analysis        Repeatability         Replicability
+------------------------------------------------------------
+overview        PASS                  PASS
+rankings        PASS                  PASS
+comparison      PASS                  PASS
+career          PASS                  PASS
+catalog         PASS                  PASS
+
+Overall result: PASS

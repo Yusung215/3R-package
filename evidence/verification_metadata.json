@@ -1,0 +1,46 @@
+{
+  "local_version": "3R-package, version 0.2.0",
+  "docker_image": "yusung215/package_3r:0.2.0",
+  "dataset_sha256": "993129eeb859a053103d3db24cc85da7350a389de324e2f0345eed8656d8c096",
+  "git_commit": "260793d448cf9ccfcdc84b0f637d6a3bb732ecfd",
+  "analysis_cases": {
+    "overview": [
+      "--analysis",
+      "overview",
+      "--season",
+      "2022-23"
+    ],
+    "rankings": [
+      "--analysis",
+      "rankings",
+      "--season",
+      "2022-23",
+      "--metric",
+      "pts",
+      "--min-games",
+      "30",
+      "--top-n",
+      "10"
+    ],
+    "comparison": [
+      "--analysis",
+      "comparison",
+      "--season",
+      "2022-23",
+      "--player-a",
+      "Stephen Curry",
+      "--player-b",
+      "LeBron James"
+    ],
+    "career": [
+      "--analysis",
+      "career",
+      "--player-name",
+      "Stephen Curry"
+    ],
+    "catalog": [
+      "--analysis",
+      "catalog"
+    ]
+  }
+}
