@@ -74,7 +74,7 @@ def _run_nba_analysis(input_path, analysis, options):
 @click.option("--player-a", help="First player for comparison.")
 @click.option("--player-b", help="Second player for comparison.")
 @click.option("--player-name", help="Player for career analysis.")
-@click.version_option()
+@click.version_option(package_name="3R-package")
 def package_3r_cli(message, mean, input_path=None, analysis=None, **options):
     """Analyze NBA data or run the original package commands."""
     options = {key: value for key, value in options.items() if value is not None}

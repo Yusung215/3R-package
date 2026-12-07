@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+from importlib.metadata import version
 from pathlib import Path
 
 import pytest
@@ -155,3 +156,11 @@ def test_nba_cli_missing_input():
 
     assert result.returncode == 2
     assert "require --input" in result.stderr
+
+
+def test_cli_version():
+    """Test that the CLI reports the installed package version."""
+    result = run_cli("--version")
+
+    assert result.returncode == 0
+    assert result.stdout.strip() == (f"3R-package, version {version('3R-package')}")
