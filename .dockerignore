@@ -1,8 +1,10 @@
 .git
 .github
 .venv
+venv/
 .pytest_cache
 .coverage
+htmlcov/
 __pycache__/
 **/__pycache__/
 *.pyc
@@ -12,3 +14,4 @@ dist/
 tests/
 .env
 .env.*
+all_seasons.csv

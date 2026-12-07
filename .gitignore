@@ -1,10 +1,28 @@
+# Python
 *.egg-info/
 __pycache__/
 *.py[cod]
-.coverage
-*.ipynb_checkpoints
-.vscode
 build/
-tmp/
+dist/
+
+# Virtual environments
 venv/
 .venv/
+
+# Testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Development tools
+*.ipynb_checkpoints
+.vscode
+tmp/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local datasets
+all_seasons.csv
