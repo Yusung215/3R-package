@@ -61,55 +61,49 @@ jobs:
 
 
 
-#   release:
-#     needs: [test-pytest, test-formatting-linting]
-#     if: ${{ github.ref == 'refs/heads/main' }}
-#     runs-on: ubuntu-latest
-# 
-#     steps:
-#     - uses: actions/checkout@v4
-#       with:
-#         fetch-depth: 0
-#         # configure ssh key with github for use in 'publish release' step
-#         ssh-key: ${{ secrets.GITHUB_BOT_SSH_KEY }}
-#         lfs: true
-# 
-#     - name: Set up Python
-#       uses: actions/setup-python@v5
-#       with:
-#         python-version: '3.10'
-#         cache: 'pip'
-# 
-#     - name: Configure AWS credentials
-#       uses: aws-actions/configure-aws-credentials@v1
-#       with:
-#         role-to-assume: arn:aws:iam::123456789012:role/github-oidc-role
-#         role-session-name: githubactionssession
-#         role-duration-seconds: 1200
-#         aws-region: 'us-east-1'
-# 
-#     - name: login to aws codeartifact (read only)
-#       run: make code-artifact-read-access
-# 
-#     - name: Setup dependencies for doing a release
-#       run: pip install .[release]
-# 
-#     - name: Configure Git Bot user
-#       run: |
-#         git config --global user.email "github-bot@example.com"
-#         git config --global user.name "GitHub Bot"
-# 
-#     - name: login to aws codeartifact (write)
-#       run: aws codeartifact login --tool twine --repository python-packages --domain code-artifacts --domain-owner 123456789012 --region us-east-1
-# 
-#     - name: publish release
-#       run: |
-#         if semantic-release print-version --next 2>&1 | grep -q "No release will be made."; then
-#           echo "No semantic commit messages found, forcing minor version update"
-#           semantic-release publish --minor -v DEBUG -D branch=main
-#         else
-#           echo "Founnd semantic commit message, generating new major/minor/patch version using this"
-#           semantic-release publish -v DEBUG -D branch=main
-#         fi
-# 
-# 
+
+  release:
+    needs: [test-pytest, test-formatting-linting]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set Docker image version
+      env:
+        DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      run: |
+        VERSION="${GITHUB_REF_NAME#v}"
+        echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+        echo "IMAGE=$DOCKERHUB_USERNAME/package_3r:$VERSION" >> "$GITHUB_ENV"
+
+    - name: Build Docker image
+      run: |
+        docker build \
+          --label org.opencontainers.image.revision="$GITHUB_SHA" \
+          -t "$IMAGE" .
+
+    - name: Verify package version
+      run: |
+        docker run --rm --entrypoint python "$IMAGE" \
+          -c "from importlib.metadata import version; import sys; assert version('3R-package') == sys.argv[1]" \
+          "$VERSION"
+
+        docker run --rm "$IMAGE" --version
+
+    - name: Test Docker CLI
+      run: |
+        docker run --rm \
+          -v "$PWD/tests/data:/data:ro" \
+          "$IMAGE" \
+          --input /data/sample_nba.csv
+
+    - name: Login to Docker Hub
+      uses: docker/login-action@v4
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+    - name: Push Docker image
+      run: docker push "$IMAGE"
