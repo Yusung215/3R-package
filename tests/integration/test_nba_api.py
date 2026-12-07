@@ -160,3 +160,64 @@ def test_predict_invalid_query_type():
     response = upload_sample({"top_n": "abc"})
 
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize(
+    "options, field, error_type",
+    [
+        (
+            {"analysis": "rankings", "metric": "pts", "top_nn": 5},
+            "top_nn",
+            "extra_forbidden",
+        ),
+        (
+            {"analysis": "rankings", "metric": "pts", "min_games": "abc"},
+            "min_games",
+            "int_parsing",
+        ),
+    ],
+)
+def test_predict_query_field_validation(options, field, error_type):
+    """Verify rejection of unknown fields and invalid query types."""
+    response = upload_sample(options)
+
+    assert response.status_code == 422
+
+    errors = response.json()["detail"]
+
+    assert any(
+        error["loc"][-1] == field and error["type"] == error_type for error in errors
+    )
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {
+            "analysis": "rankings",
+            "metric": "pts",
+            "top_n": 2,
+            "min_games": 0,
+        },
+        {
+            "analysis": "rankings",
+            "metric": "salary",
+            "top_n": 2,
+        },
+        {
+            "analysis": "comparison",
+            "player_a": "Player A",
+            "player_b": "Player A",
+        },
+    ],
+)
+def test_predict_invalid_domain_options(options):
+    """Verify rejection of invalid NBA analysis conditions."""
+    response = upload_sample(options)
+
+    assert response.status_code == 422
+
+    detail = response.json()["detail"]
+
+    assert isinstance(detail, str)
+    assert detail.strip()
