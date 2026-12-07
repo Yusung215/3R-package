@@ -508,6 +508,35 @@ Values in this table are rounded for presentation only.
 The original verification used the full JSON values
 without rounding.
 
+### All-mode Verification
+
+All five backend analysis modes were evaluated using the same
+dataset, backend source code, and analysis parameters.
+
+Each analysis was executed twice in the local Python environment
+and once using the released Docker image version 0.2.0.
+
+| Analysis | Repeatability | Replicability |
+| --- | --- | --- |
+| Season Overview | PASS | PASS |
+| Player Leaderboard | PASS | PASS |
+| Player Comparison | PASS | PASS |
+| Career Trends | PASS | PASS |
+| Dataset Catalog | PASS | PASS |
+
+A total of 15 analysis executions and 10 equality comparisons
+were performed.
+
+All comparisons passed using exact JSON value equality,
+without rounding or numerical tolerance.
+
+Verification reports:
+
+- [Initial verification](evidence/initial_verification.txt)
+- [All-mode verification](evidence/all_modes_verification.txt)
+- [Verification metadata](evidence/verification_metadata.json)
+- [Dataset checksum](evidence/dataset_checksum.txt)
+
 ### Reproducing the CLI Verification
 
 Run these commands from the backend repository.
@@ -569,7 +598,34 @@ The project supports reproduction through:
 Docker Compose integration has been tested successfully
 in the development environment.
 
-Final clean-clone verification: pending.
+### Clean-clone Verification
+
+The backend repository was cloned into a separate directory
+without using the original development virtual environment.
+
+The backend Docker image was pulled from Docker Hub, and the
+frontend was rebuilt from GitHub tag v1.0.0 without build cache.
+
+Docker Compose successfully started both services.
+
+Both synthetic and real NBA datasets were analyzed successfully.
+
+The season overview result from the clean-clone environment
+was exactly identical to the original local result.
+
+Clean-clone verification: PASS.
+
+Evidence:
+
+- [Clean-clone verification](evidence/clean_clone_verification.txt)
+- [Git commit](evidence/clean_clone_commit.txt)
+- [Docker Compose status](evidence/compose_status.txt)
+- [Synthetic data result](evidence/sample_result.json)
+- [Invalid input handling](evidence/invalid_data_result.txt)
+
+This verification was conducted on the same physical computer
+using a separate source directory and containerized environment.
+Independent verification on another computer is not yet documented.
 
 ## 15. Project Structure
 
@@ -587,6 +643,7 @@ Final clean-clone verification: pending.
 │   │   └── sample_nba.csv
 │   ├── unit/
 │   └── integration/
+├── evidence/
 ├── compose.yaml
 ├── Dockerfile
 ├── Makefile

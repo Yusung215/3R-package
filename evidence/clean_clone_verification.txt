@@ -1,0 +1,10 @@
+Field-by-field comparison:
+average_age: Original=26.150278293135436, Clean Clone=26.150278293135436, Match=True
+average_ast: Original=2.0688311688311685, Clean Clone=2.0688311688311685, Match=True
+average_pts: Original=9.121335807050093, Clean Clone=9.121335807050093, Match=True
+average_reb: Original=3.543228200371058, Clean Clone=3.543228200371058, Match=True
+player_records: Original=539, Clean Clone=539, Match=True
+season: Original=2022-23, Clean Clone=2022-23, Match=True
+team_count: Original=30, Clean Clone=30, Match=True
+
+Clean Clone Result: PASS

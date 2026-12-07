@@ -1,0 +1,2 @@
+{"detail":"Missing required columns: pts"}
+HTTP Status: 422
